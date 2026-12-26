@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Swal from "sweetalert2";
 
 function savedUser() {
   try {
@@ -15,9 +16,23 @@ export default function Header({ setOpen, user, onLogout }) {
   const initial = email[0].toUpperCase();
 
   const logout = () => {
-    if (onLogout) return onLogout();
-    localStorage.removeItem("purecart-user");
-    window.location.assign("/login");
+    if (
+      Swal.fire({
+        title: "Logout",
+        text: "Are you sure you want to logout?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          if (onLogout) return onLogout();
+          localStorage.removeItem("purecart-user");
+          window.location.assign("/login");
+        }
+      })
+    );
   };
 
   return (
