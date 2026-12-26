@@ -51,7 +51,7 @@ export default function CrudTable({ title, fields, rows, setRows }) {
           <h1 className="text-2xl font-bold text-indigo-700 dark:text-purple-300">
             {title}
           </h1>
-          <p className="text-gray-500 dark:text-gray-400">
+          <p className="text-gray-500  dark:text-gray-400">
             Total: {rows.length}
           </p>
         </div>
